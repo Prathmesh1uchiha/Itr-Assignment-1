@@ -7,26 +7,33 @@ export default function Scan() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
 
-  const handleScan = async (url) => {
-    try {
-      setLoading(true);
+const handleScan = async (url) => {
+  console.log("Button clicked");
+  console.log("URL:", url);
 
-      const res = await api.post("/scan", {
-        url,
-      });
+  try {
+    setLoading(true);
 
-      setResult({
-        url,
-        ...res.data,
-      });
-    } catch (err) {
-      console.error(err);
+    const res = await api.post("/api/scan", {
+      url,
+    });
 
-      alert("Failed to scan URL");
-    } finally {
-      setLoading(false);
-    }
-  };
+    console.log("Success:", res.data);
+
+    setResult({
+      url,
+      ...res.data,
+    });
+  } catch (err) {
+    console.log("FULL ERROR:", err);
+    console.log("RESPONSE:", err.response);
+    console.log("DATA:", err.response?.data);
+
+    alert("Failed to scan URL");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-10">

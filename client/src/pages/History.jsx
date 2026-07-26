@@ -9,7 +9,7 @@ export default function History() {
   }, []);
 
   const loadHistory = async () => {
-    const res = await api.get("/history");
+    const res = await api.get("/api/history");
     setHistory(res.data);
   };
 

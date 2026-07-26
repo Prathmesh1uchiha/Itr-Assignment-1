@@ -4,16 +4,16 @@ export default function ScanForm({ onScan, loading }) {
   const [url, setUrl] = useState("");
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (!url.trim()) {
-      alert("Please enter a URL.");
-      return;
-    }
+  if (!url.trim()) {
+    alert("Please enter a URL.");
+    return;
+  }
 
-    onScan(url);
-  };
-
+  onScan(url);
+  setUrl("");
+};
   return (
     <form
       onSubmit={handleSubmit}

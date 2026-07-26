@@ -18,7 +18,7 @@ export default function Assistant() {
     setLoading(true);
 
     try {
-      const res = await api.post("/assistant", {
+      const res = await api.post("/api/assistant", {
         question,
       });
 
