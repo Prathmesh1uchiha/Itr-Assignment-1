@@ -1,5 +1,5 @@
 import LearnCard from "../components/LearnCard";
-import learnData from "../data/learnData";
+import learnData from "../Data/learnData";
 
 export default function Learn() {
   return (
