@@ -25,9 +25,7 @@ function App() {
     path="/assistant"
     element={<Assistant />}
 />
-<Route
-  path="/learn"
-  element={<Learn />}
+<Route path="/learn" element={<Learn />}
 />
       </Routes>
 
