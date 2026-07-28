@@ -9,27 +9,23 @@ export default function Scan() {
 
 const handleScan = async (url) => {
   console.log("Button clicked");
-  console.log("URL:", url);
+  console.log("Sending:", url);
 
   try {
     setLoading(true);
 
-    const res = await api.post("/api/scan", {
-      url,
-    });
+    const res = await api.post("/api/scan", { url });
 
-    console.log("Success:", res.data);
+    console.log("Response:", res.data);
 
     setResult({
       url,
       ...res.data,
     });
   } catch (err) {
-    console.log("FULL ERROR:", err);
-    console.log("RESPONSE:", err.response);
-    console.log("DATA:", err.response?.data);
-
-    alert("Failed to scan URL");
+    console.error("Axios error:", err);
+    console.error("Status:", err.response?.status);
+    console.error("Data:", err.response?.data);
   } finally {
     setLoading(false);
   }
